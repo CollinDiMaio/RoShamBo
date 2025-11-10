@@ -1,10 +1,27 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
-
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>RoShamBo</title>
     </head>
     <body>
-        
+        <script>
+            function getComputerChoice() {
+                let randInt = Math.random()
+                if (randInt <= 0.33) {
+                    return "Rock"
+                }
+                else if (randInt <= 0.66) {
+                    return "Paper"
+                }
+                else {
+                    return "Scissors"
+                }
+            }
+
+            
+        </script>
     </body>
 
 </html>
