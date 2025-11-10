@@ -10,13 +10,13 @@
             function getComputerChoice() {
                 let randInt = Math.random()
                 if (randInt <= 0.33) {
-                    return "Rock"
+                    return "ROCK"
                 }
                 else if (randInt <= 0.66) {
-                    return "Paper"
+                    return "PAPER"
                 }
                 else {
-                    return "Scissors"
+                    return "SCISSORS"
                 }
             }
 
@@ -25,8 +25,66 @@
                 return choice
             }
 
+            function playRound(humanChoice, robotChoice) {
+                humanChoice = humanChoice.toUpperCase();
+                // console.log(humanChoice)
+                // console.log(robotChoice)
+                //Robot win states
+                if (humanChoice == "ROCK" && robotChoice == "PAPER") {
+                    return "Robot"
+                }
+                else if (humanChoice == "PAPER" && robotChoice == "SCISSORS") {
+                    return "Robot"
+                }
+                else if (humanChoice == "SCISSORS" && robotChoice == "ROCK") {
+                    return "Robot"
+                }//Human win states
+                else if (humanChoice == "ROCK" && robotChoice == "SCISSORS") {
+                    return "Human"
+                }
+                else if (humanChoice == "Paper" && robotChoice == "ROCK") {
+                    return "Human"
+                }
+                else if (humanChoice == "SCISSORS" && robotChoice == "PAPER") {
+                    return "Human"
+                }
+                else {
+                    return "Draw"
+                }
+            }
+
+            function playGame() {
+                let humanScore = 0
+                let computerScore = 0
+                let winner
+
+                for (let x = 0; x < 5; x++) {
+                    winner = playRound(getHumanChoice(), getComputerChoice())
+                    // console.log(winner)
+                    if (winner == "Human") {
+                        humanScore += 1
+                    }
+                    else if (winner == "Robot") {
+                        computerScore += 1
+                    }
+                }
+
+                // console.log(humanScore)
+                // console.log(computerScore)
+                if (humanScore > computerScore) {
+                    return "Player Wins " + humanScore + "/5"
+                }
+                else if (computerScore > humanScore) {
+                    return "Computer Wins " + computerScore + "/5"
+                }
+                else {
+                    return "Its a draw"
+                }
+            }
+
+            console.log(playGame())    
             
-            
+
         </script>
     </body>
 
